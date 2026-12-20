@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Frontend routes: keep the existing public URLs unchanged.
+RewriteRule ^assets/(.*)$ frontend/assets/$1 [END]
+RewriteRule ^uploads/(.*)$ frontend/uploads/$1 [END]
+RewriteRule ^(index|toko|detail_toko|produk|detail_produk|login|register|logout)\.php$ frontend/$1.php [END]
+RewriteRule ^bukti_pembayaran\.php$ frontend/bukti_pembayaran.php [END]
+RewriteRule ^(admin|customer|tenant)/(.*)$ frontend/$1/$2 [END]
+
+# Protect server-side folders and database files.
+RewriteRule ^(backend|database)/ - [F,L]
+
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
